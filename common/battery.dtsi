@@ -10,7 +10,7 @@
  * GNU General Public License for more details.
  */
 
-&pmi8950_charger {
+&qpnp_smbcharger {
 	status = "okay";
 	/delete-property/ qcom,iterm-ma;
 	qcom,iterm-disabled;
@@ -81,7 +81,7 @@
 #endif
 };
 
-&pmi8950_fg {
+&qpnp_fg {
 #ifndef DEVICE_POTTER
 	/delete-property/ qcom,battery-data;
 #endif

@@ -10,7 +10,7 @@
  * GNU General Public License for more details.
  */
 
-&pmi8950_charger {
+&qpnp_smbcharger {
 	qcom,chg-thermal-mitigation = <3000>, <2500>, <2000>, <1600>,
 		<1000>, <500>, <300>;
 	qcom,dc-thermal-mitigation = <950>, <700>, <600>, <500>, <400>, <300>;
@@ -41,7 +41,7 @@
 	};
 };
 
-&pmi8950_fg {
+&qpnp_fg {
 	status = "okay";
 	/delete-property/ qcom,ext-sense-type; /* External Sense Resistor */
 	qcom,thermal-coefficients =  /bits/ 16 <0x6986 0x5D4B 0x6235>;
