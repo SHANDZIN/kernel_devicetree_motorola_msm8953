@@ -12,16 +12,9 @@
 
 &pmi8950_charger {
 	status = "okay";
-	/delete-property/ pinctrl-names;
-	/delete-property/ pinctrl-0;
-	/delete-property/ gpios;
-	/delete-property/ gpio-names;
 	/delete-property/ qcom,iterm-ma;
 	qcom,iterm-disabled;
 	/delete-property/ qcom,autoadjust-vfloat;
-	/delete-property/ qcom,dc-psy-type;
-	qcom,dc-psy-ma = <900>;
-	qcom,dc-psy-eff-ma = <500>;
 	qcom,fastchg-current-ma = <3000>;
 	qcom,float-voltage-mv = <4400>;
 	qcom,resume-delta-mv = <200>;
@@ -40,16 +33,6 @@
 				     <900>,
 				     <600>,
 				     <300>;
-	qcom,thermal-mitigation = <3000 0>,
-				  <2500 0>,
-				  <2000 0>,
-				  <1500 0>,
-				  <1000 0>,
-				  <500 0>,
-				  <300 0>;
-	qcom,max-usbin-current-ma = <3000>;
-	qcom,step-chg-steps = <4200 3000 2000>,
-				<4400 2000 1600>;
 	qcom,hot-temp-c = <60>;
 	qcom,cold-temp-c = <(-20)>;
 	qcom,warm-temp-c = <45>;
@@ -62,12 +45,31 @@
 	qcom,bmd-pin-src = "bpd_none";
 	qcom,usbid-disabled;
 	qcom,force-aicl-rerun;
-	mmi,fake-factory-type;
 	qcom,auto-voltage-comp-mv = <150>;
-	qcom,prop-flash-active;
 	qcom,enable-charging-limit;
 	qcom,upper-limit-capacity = <75>;
 	qcom,lower-limit-capacity = <60>;
+
+#ifndef DEVICE_POTTER
+	/delete-property/ pinctrl-names;
+	/delete-property/ pinctrl-0;
+	/delete-property/ gpios;
+	/delete-property/ gpio-names;
+	/delete-property/ qcom,dc-psy-type;
+	qcom,dc-psy-ma = <900>;
+	qcom,dc-psy-eff-ma = <500>;
+	qcom,thermal-mitigation = <3000 0>,
+				  <2500 0>,
+				  <2000 0>,
+				  <1500 0>,
+				  <1000 0>,
+				  <500 0>,
+				  <300 0>;
+	qcom,max-usbin-current-ma = <3000>;
+	qcom,step-chg-steps = <4200 3000 2000>,
+				<4400 2000 1600>;
+	mmi,fake-factory-type;
+	qcom,prop-flash-active;
 	qcom,pd-charger-force-5v;
 	qcom,usbin-vadc = <&pmi8950_vadc>;
 	qcom,dcin-vadc = <&pmi8950_vadc>;
@@ -76,10 +78,13 @@
 		status = "okay";
 		regulator-name = "smbcharger_charger_otg";
 	};
+#endif
 };
 
 &pmi8950_fg {
+#ifndef DEVICE_POTTER
 	/delete-property/ qcom,battery-data;
+#endif
 	qcom,warm-bat-decidegc = <450>;
 	qcom,cool-bat-decidegc = <0>;
 	qcom,hot-bat-decidegc = <600>;

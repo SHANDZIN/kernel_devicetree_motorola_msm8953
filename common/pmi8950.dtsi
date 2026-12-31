@@ -22,8 +22,10 @@
 			qcom,ctrl-reg = <0x243>;
 		};
 
+#ifndef DEVICE_POTTER
 		qcom,power-on@800 {
 			qcom,shipmode;
 		};
+#endif
 	};
 };

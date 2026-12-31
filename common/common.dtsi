@@ -20,7 +20,6 @@
 #include "qcom/msm8953-pinctrl.dtsi"
 
 /* Moto */
-#include "soc.dtsi"
 #include "pmi8950.dtsi"
 
 #include "carrier-channel-ids.dtsi"
@@ -28,7 +27,6 @@
 #include "dsi-panel/dsi-panel-mot-dummy-qhd-video.dtsi"
 
 /* Shared */
-#inclide "android.dtsi"
 #include "thermal.dtsi"
 #include "storage.dtsi"
 #include "reserved-memory.dtsi"
@@ -38,4 +36,9 @@
 #include "pinctrl.dtsi"
 #include "battery.dtsi"
 #include "camera.dtsi"
+
+#ifndef DEVICE_POTTER
+#include "soc.dtsi"
+#include "android.dtsi"
 #include "nfc.dtsi"
+#endif

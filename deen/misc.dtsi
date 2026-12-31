@@ -27,14 +27,6 @@
                   avoid interfering USB charger detection*/
 		mmi,enable-high-z-state;
 	};
-
-        usb3: ssusb@7000000 {
-                /delete-property/ pinctrl-names;
-                /delete-property/ pinctrl-0;
-                /delete-property/ qcom,otg-fault-gpio;
-                mmi,dcp-max-current = <2000>;
-                vbus_dwc3-supply = <&usb_otg_switch>;
-        };
 };
 
 

@@ -12,16 +12,8 @@
 
 /dts-v1/;
 
-/* Custom */
-#include "qcom/msm8953.dtsi"
-#include "qcom/msm-pmi8950.dtsi"
-#include "qcom/msm8953-pinctrl.dtsi"
-
-/* Moto */
-#include "common/carrier-channel-ids.dtsi"
-#include "common/include/moto-mem-reserve.h"
-#include "common/dsi-panel/dsi-panel-mot-dummy-qhd-video.dtsi"
-
+#define DEVICE_POTTER
+#include "common/common.dtsi"
 #include "potter/potter.dtsi"
 
 / {

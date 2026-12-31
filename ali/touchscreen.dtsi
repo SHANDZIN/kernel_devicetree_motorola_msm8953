@@ -12,9 +12,6 @@
 
 &i2c_3 {
 	status = "okay";
-	pinctrl-names = "i2c_active", "i2c_sleep";
-	pinctrl-0 = <&i2c_3_active>;
-	pinctrl-1 = <&i2c_3_sleep>;
 
 	focaltech_ts@38 {
 		compatible = "focaltech,mmi";

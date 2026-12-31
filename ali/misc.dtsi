@@ -29,11 +29,6 @@
 
 	usb3: ssusb@7000000 {
 		mmi,qos_latency = <10999>;
-		/delete-property/ pinctrl-names;
-		/delete-property/ pinctrl-0;
-		/delete-property/ qcom,otg-fault-gpio;
-		mmi,dcp-max-current = <2000>;
-		vbus_dwc3-supply = <&usb_otg_switch>;
 		psy,type-c;
 		qcom,ssusb-compliance;
 		dwc3@7000000 {

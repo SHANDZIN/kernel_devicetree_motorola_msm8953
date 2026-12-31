@@ -13,10 +13,6 @@
 &soc {
 	i2c_2: i2c@78b6000 { /* BLSP1 QUP2 */
 		reg = <0x78b6000 0x1000>;
-		pinctrl-names = "i2c_active", "i2c_sleep";
-		pinctrl-0 = <&i2c_2_active>;
-		pinctrl-1 = <&i2c_2_sleep>;
-		/delete-node/ adv7533@39;
 
 		stmvl53l1@29 {
 			status = "ok";

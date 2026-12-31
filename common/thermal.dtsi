@@ -10,11 +10,19 @@
  * GNU General Public License for more details.
  */
 
+#ifndef DEVICE_POTTER
 &soc {
 	qcom,bcl {
 		qcom,bcl-charger-mitigate-enable;
 	};
+};
 
+&pmi8950_vadc {
+	/delete-node/ chan@d;
+};
+#endif
+
+&soc {
 	qcom,sensor-information {
 		sensor_information18: qcom,sensor-information-18 {
 			qcom,sensor-type = "adc";
@@ -60,8 +68,4 @@
 	chan@13 {
 		label = "msm_therm";
 	};
-};
-
-&pmi8950_vadc {
-	/delete-node/ chan@d;
 };

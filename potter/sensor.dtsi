@@ -26,9 +26,6 @@
 		clocks = <&clock_gcc clk_gcc_blsp1_ahb_clk>,
 			<&clock_gcc clk_gcc_blsp1_qup2_i2c_apps_clk>;
 
-		pinctrl-names = "i2c_active", "i2c_sleep";
-		pinctrl-0 = <&i2c_2_active>;
-		pinctrl-1 = <&i2c_2_sleep>;
 		qcom,noise-rjct-scl = <0>;
 		qcom,noise-rjct-sda = <0>;
 		qcom,master-id = <86>;
@@ -63,8 +60,6 @@
 			reg_array_val = <0x12 0x0B 0x13 0x05 0x15 0xC2
 					0x18 0x4E 0x10 0x51>;
 		};
-
-		/delete-node/ adv7533@39;
 	};
 
 	i2c_6: i2c@7af6000 { /* BLSP2 QUP2 */

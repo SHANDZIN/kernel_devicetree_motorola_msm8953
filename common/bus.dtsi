@@ -10,6 +10,7 @@
  * GNU General Public License for more details.
  */
 
+#ifndef DEVICE_POTTER
 &soc {
 	i2c_1: i2c@78b5000 {
 		compatible = "qcom,i2c-msm-v2";
@@ -36,6 +37,26 @@
 	};
 };
 
+/ {
+	aliases {
+		i2c1 = &i2c_1;
+	};
+};
+#endif
+
+&i2c_2 {
+	pinctrl-names = "i2c_active", "i2c_sleep";
+	pinctrl-0 = <&i2c_2_active>;
+	pinctrl-1 = <&i2c_2_sleep>;
+	/delete-node/ adv7533@39;
+};
+
+&i2c_3 {
+	pinctrl-names = "i2c_active", "i2c_sleep";
+	pinctrl-0 = <&i2c_3_active>;
+	pinctrl-1 = <&i2c_3_sleep>;
+};
+
 &blsp1_uart0 {
 	status = "ok";
 	pinctrl-names = "default";
@@ -44,7 +65,6 @@
 
 / {
 	aliases {
-		i2c1 = &i2c_1;
 		i2c5 = &i2c_5;
 		/delete-property/ spi3;
 	};

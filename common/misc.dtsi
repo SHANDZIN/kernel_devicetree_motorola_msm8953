@@ -10,18 +10,6 @@
  * GNU General Public License for more details.
  */
 
-&i2c_1 {
-	fusb302@22 {
-		compatible = "fairchild,fusb302";
-		reg = <0x22>;
-		gpios = <&tlmm 9 1>; /* FUSB302_INT_N, in */
-		fusb,gpio-labels = "gpio_fusb_int_n";
-		pinctrl-names = "default", "active";
-		pinctrl-0 = <&fusb302_int_default>;
-		pinctrl-1 = <&fusb302_int_active>;
-	};
-};
-
 &pm8953_typec {
 	status = "disabled";
 };
@@ -43,14 +31,6 @@
 			debounce-interval = <15>;
 		};
 	};
-
-	usb_otg_switch: usb-otg-switch {
-		compatible = "regulator-fixed";
-		regulator-name = "usb_otg_vreg";
-		vin-supply = <&smbcharger_charger_otg>;
-		enable-active-high;
-		status = "okay";
-	};
 };
 
 / {
@@ -66,3 +46,35 @@
 		mmi,main-utags = "/dev/block/bootdevice/by-name/hw";
 	};
 };
+
+#ifndef DEVICE_POTTER
+&i2c_1 {
+	fusb302@22 {
+		compatible = "fairchild,fusb302";
+		reg = <0x22>;
+		gpios = <&tlmm 9 1>; /* FUSB302_INT_N, in */
+		fusb,gpio-labels = "gpio_fusb_int_n";
+		pinctrl-names = "default", "active";
+		pinctrl-0 = <&fusb302_int_default>;
+		pinctrl-1 = <&fusb302_int_active>;
+	};
+};
+
+&soc {
+	usb_otg_switch: usb-otg-switch {
+		compatible = "regulator-fixed";
+		regulator-name = "usb_otg_vreg";
+		vin-supply = <&smbcharger_charger_otg>;
+		enable-active-high;
+		status = "okay";
+	};
+
+	usb3: ssusb@7000000 {
+		/delete-property/ pinctrl-names;
+		/delete-property/ pinctrl-0;
+		/delete-property/ qcom,otg-fault-gpio;
+		mmi,dcp-max-current = <2000>;
+		vbus_dwc3-supply = <&usb_otg_switch>;
+	};
+};
+#endif

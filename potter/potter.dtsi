@@ -23,7 +23,5 @@
 #include "regulator.dtsi"
 #include "reserved-memory.dtsi"
 #include "sensor.dtsi"
-#include "storage.dtsi"
-#include "thermal.dtsi"
 #include "touchscreen.dtsi"
 #include "vibrator.dtsi"
