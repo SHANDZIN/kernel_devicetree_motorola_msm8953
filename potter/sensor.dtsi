@@ -1,4 +1,4 @@
-/*
+/* Copyright (c) 2016, Motorola Mobility Inc. All rights reserved.
  * Copyright (c) 2015-2016, The Linux Foundation. All rights reserved.
  *
  * This program is free software; you can redistribute it and/or modify
@@ -10,127 +10,100 @@
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
  */
-/ {
-	aliases {
-		spi4 = &spi_4;
-	};
-};
-
-&tlmm {
-	stml0xx_inputs_default: stml0xx-inputs {
-		mux {
-			pins = "gpio38", "gpio43", "gpio130", "gpio44";
-			function = "gpio";
-		};
-
-		config {
-			pins = "gpio38", "gpio43", "gpio130", "gpio44";
-			bias-pull-down;	/* pull down */
-			drive-strength = <2>;
-		};
-	};
-
-	stml0xx_wakeup_default: stml0xx-wakeup {
-		mux {
-			pins = "gpio43";
-			function = "gpio";
-		};
-
-		config {
-			pins = "gpio43";
-			bias-disable;	 /* no pull */
-			drive-strength = <2>;
-			output-high;
-		};
-	};
-
-	stml0xx_reset_default: stml0xx-reset {
-		mux {
-			pins = "gpio45";
-			function = "gpio";
-		};
-
-		config {
-			pins = "gpio45";
-			bias-disable;	 /* no pull */
-			drive-strength = <2>;
-			output-high;
-		};
-	};
-
-	stml0xx_flash_en_default: stml0xx-flash-en {
-		mux {
-			pins = "gpio8";
-			function = "gpio";
-		};
-
-		config {
-			pins = "gpio8";
-			bias-disable;	 /* no pull */
-			drive-strength = <2>;
-			output-low;
-		};
-	};
-	spi4_default: spi4_default {
-		/* active state */
-		mux {
-			/* MOSI, MISO, CLK */
-			pins = "gpio12", "gpio13", "gpio15";
-			function = "blsp_spi4";
-		};
-
-		config {
-			pins = "gpio12", "gpio13", "gpio15";
-			drive-strength = <12>; /* 12 MA */
-			bias-disable = <0>; /* No PULL */
-		};
-	};
-
-	spi4_sleep: spi4_sleep {
-		/* suspended state */
-		mux {
-			/* MOSI, MISO, CLK */
-			pins = "gpio12", "gpio13", "gpio15";
-			function = "gpio";
-		};
-
-		config {
-			pins = "gpio12", "gpio13", "gpio15";
-			drive-strength = <2>; /* 2 MA */
-			bias-pull-down; /* PULL Down */
-		};
-	};
-
-	spi4_cs0_active: spi4_cs0_active {
-		/* CS */
-		mux {
-			pins = "gpio14";
-			function = "blsp_spi4";
-		};
-
-		config {
-			pins = "gpio14";
-			drive-strength = <2>;
-			bias-disable = <0>;
-		};
-	};
-
-	spi4_cs0_sleep: spi4_cs0_sleep {
-		/* CS */
-		mux {
-			pins = "gpio14";
-			function = "gpio";
-		};
-
-		config {
-			pins = "gpio14";
-			drive-strength = <2>;
-			bias-disable = <0>;
-		};
-	};
-};
 
 &soc {
+	i2c_2: i2c@78b6000 { /* BLSP1 QUP2 */
+		compatible = "qcom,i2c-msm-v2";
+		#address-cells = <1>;
+		#size-cells = <0>;
+		reg-names = "qup_phys_addr";
+		reg = <0x78b6000 0x1000>;
+		interrupt-names = "qup_irq";
+		interrupts = <0 96 0>;
+		qcom,clk-freq-out = <400000>;
+		qcom,clk-freq-in  = <19200000>;
+		clock-names = "iface_clk", "core_clk";
+		clocks = <&clock_gcc clk_gcc_blsp1_ahb_clk>,
+			<&clock_gcc clk_gcc_blsp1_qup2_i2c_apps_clk>;
+
+		pinctrl-names = "i2c_active", "i2c_sleep";
+		pinctrl-0 = <&i2c_2_active>;
+		pinctrl-1 = <&i2c_2_sleep>;
+		qcom,noise-rjct-scl = <0>;
+		qcom,noise-rjct-sda = <0>;
+		qcom,master-id = <86>;
+		dmas = <&dma_blsp1 6 64 0x20000020 0x20>,
+			<&dma_blsp1 7 32 0x20000020 0x20>;
+		dma-names = "tx", "rx";
+
+		elan@49 {
+			compatible = "epl,epl8802";
+			reg = <0x49>;
+			id = <0>;
+			num-of-rp = <2>;
+			epl,irq-gpio = <&tlmm 36 0x00>;
+			pinctrl-names = "epl8802_default", "epl8802_suspend";
+			pinctrl-0 = <&epl8802_active>;
+			pinctrl-1 = <&epl8802_suspend>;
+		};
+
+		sx9310@28 {
+			compatible = "semtech,sx9310";
+			reg = <0x28>;
+			cap_svdd-supply = <&pm8953_l6>;
+			cap_vdd-supply = <&pm8953_l22>;
+			interrupt-parent = <&tlmm>;
+			interrupts = <46 0x2008>;
+			gpios = <&tlmm 46 0x2008>; /* IRQ */
+			pinctrl-names = "default";
+			pinctrl-0 = <&sx9310_irq_default>;
+			cap,use_channel = <0x01>;
+			cap,scan_period = <0x05>;
+			reg_array_len = <5>;
+			reg_array_val = <0x12 0x0B 0x13 0x05 0x15 0xC2
+					0x18 0x4E 0x10 0x51>;
+		};
+
+		/delete-node/ adv7533@39;
+	};
+
+	i2c_6: i2c@7af6000 { /* BLSP2 QUP2 */
+		compatible = "qcom,i2c-msm-v2";
+		#address-cells = <1>;
+		#size-cells = <0>;
+		reg = <0x7af6000 0x600>;
+		reg-names = "qup_phys_addr";
+		interrupt-names = "qup_irq";
+		interrupts = <0 300 0>;
+		dmas = <&dma_blsp1 6 64 0x20000020 0x20>,
+			<&dma_blsp1 7 32 0x20000020 0x20>;
+		dma-names = "tx", "rx";
+		qcom,noise-rjct-scl = <0>;
+		qcom,noise-rjct-sda = <0>;
+		qcom,master-id = <84>;
+		qcom,clk-freq-out = <400000>;
+		qcom,clk-freq-in  = <19200000>;
+		clock-names = "iface_clk", "core_clk";
+		clocks = <&clock_gcc clk_gcc_blsp2_ahb_clk>,
+			 <&clock_gcc clk_gcc_blsp2_qup2_i2c_apps_clk>;
+		pinctrl-names = "i2c_active", "i2c_sleep";
+		pinctrl-0 = <&i2c_6_active>;
+		pinctrl-1 = <&i2c_6_sleep>;
+
+		elan2@49 {
+			compatible = "epl,epl8802";
+			reg = <0x49>;
+			id = <1>;
+			num-of-rp = <2>;
+			epl,irq-gpio = <&tlmm 31 0x00>;
+			pinctrl-names = "epl8802_default", "epl8802_suspend";
+			pinctrl-0 = <&epl8802_2_active>;
+			pinctrl-1 = <&epl8802_2_suspend>;
+
+		};
+
+	};
+
 	spi_4: spi@78b8000 { /* BLSP1 QUP4 */
 		compatible = "qcom,spi-qup-v2";
 		#address-cells = <1>;
