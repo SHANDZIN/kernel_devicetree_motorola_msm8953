@@ -6,3 +6,4 @@
 | dsi-panel | MMI-QPKS30.54-22-27 |
 | ali | MMI-QPKS30.54-22-27 |
 | deen | MMI-QPKS30.54-22-27 |
+| potter | MMI-QPKS30.54-22-27 |
