@@ -80,6 +80,7 @@
 		/delete-property/ qcom,otg-fault-gpio;
 		mmi,dcp-max-current = <2000>;
 		vbus_dwc3-supply = <&usb_otg_switch>;
+		extcon = <&qpnp_smbcharger>;
 	};
 };
 #endif
